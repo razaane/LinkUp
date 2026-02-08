@@ -32,14 +32,21 @@ class RegisteredUserController extends Controller
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
+            'pseudo' => ['required','string', 'max:255', 'unique:users'],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
+            'photo' => ['image|mimes:jpg,png|max:2048']
+            
         ]);
 
         $user = User::create([
             'name' => $request->name,
+            'pseudo' => $request->pseudo,
             'email' => $request->email,
             'password' => Hash::make($request->password),
+            'photo'
         ]);
+
+        $path = $request->file('photo')->store('profiles', 'public');
 
         event(new Registered($user));
 

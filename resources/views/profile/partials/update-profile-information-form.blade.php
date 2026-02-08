@@ -1,93 +1,151 @@
-<section>
-    <header>
-        <h2 class="text-lg font-medium text-gray-900">
-            {{ __('Profile Information') }}
+<section class="max-w-2xl mx-auto
+                bg-white/80 backdrop-blur-xl
+                shadow-2xl rounded-3xl p-8">
+
+    <!-- Header -->
+    <header class="mb-8 text-center">
+        <h2 class="text-2xl font-extrabold text-gray-800">
+            Profile Information 
         </h2>
 
-        <p class="mt-1 text-sm text-gray-600">
-            {{ __("Update your account's profile information and email address.") }}
+        <p class="mt-2 text-sm text-gray-600">
+            Update your account's profile information and email address.
         </p>
     </header>
 
+    <!-- Email verification form (UNCHANGED logic) -->
     <form id="send-verification" method="post" action="{{ route('verification.send') }}">
         @csrf
     </form>
 
-    <form method="post" action="{{ route('profile.update') }}" class="mt-6 space-y-6">
+    <!-- Profile update form -->
+    <form method="post"
+          action="{{ route('profile.update') }}"
+          enctype="multipart/form-data"
+          class="space-y-6">
         @csrf
         @method('patch')
+
+        <!-- Photo -->
         <div>
-            <x-input-label for="photo" :value="__('Photo de profil')" />
+            <label class="block text-sm font-medium text-gray-700 mb-1">
+                Photo de profil
+            </label>
+
             <input
                 id="photo"
                 name="photo"
                 type="file"
-                class="mt-1 block w-full text-sm text-gray-600
-               file:mr-4 file:py-2 file:px-4
-               file:rounded-full file:border-0
-               file:text-sm file:font-semibold
-               file:bg-pink-500 file:text-white
-               hover:file:bg-pink-600
-               focus:outline-none focus:ring-2 focus:ring-pink-400
-               focus:border-pink-400"
-                accept="image/*" />
+                accept="image/*"
+                class="block w-full text-sm text-gray-600
+                       file:mr-4 file:py-2 file:px-4
+                       file:rounded-full file:border-0
+                       file:text-sm file:font-semibold
+                       file:bg-gradient-to-r file:from-pink-500 file:to-purple-600
+                       file:text-white
+                       hover:file:opacity-90
+                       focus:outline-none focus:ring-2 focus:ring-pink-400" />
 
             <x-input-error class="mt-2" :messages="$errors->get('photo')" />
         </div>
 
-
+        <!-- Name -->
         <div>
-            <x-input-label for="name" :value="__('Name')" />
-            <x-text-input id="name" name="name" type="text" class="mt-1 block w-full" :value="old('name', $user->name)" required autofocus autocomplete="name" />
+            <label class="block text-sm font-medium text-gray-700 mb-1">
+                Name
+            </label>
+
+            <input
+                type="text"
+                name="name"
+                value="{{ old('name', $user->name) }}"
+                class="w-full px-4 py-3 rounded-xl border border-gray-300
+                       focus:border-pink-400 focus:ring-pink-400" />
+
             <x-input-error class="mt-2" :messages="$errors->get('name')" />
         </div>
+
+        <!-- Pseudo -->
         <div>
-            <x-input-label for="pseudo" :value="__('Pseudo')" />
-            <x-text-input id="pseudo" name="pseudo" type="text" class="mt-1 block w-full" :value="old('pseudo', $user->pseudo)" required autofocus autocomplete="name" />
+            <label class="block text-sm font-medium text-gray-700 mb-1">
+                Pseudo
+            </label>
+
+            <input
+                type="text"
+                name="pseudo"
+                value="{{ old('pseudo', $user->pseudo) }}"
+                class="w-full px-4 py-3 rounded-xl border border-gray-300
+                       focus:border-pink-400 focus:ring-pink-400" />
+
             <x-input-error class="mt-2" :messages="$errors->get('pseudo')" />
         </div>
 
+        <!-- Email -->
         <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" name="email" type="email" class="mt-1 block w-full" :value="old('email', $user->email)" required autocomplete="username" />
+            <label class="block text-sm font-medium text-gray-700 mb-1">
+                Email
+            </label>
+
+            <input
+                type="email"
+                name="email"
+                value="{{ old('email', $user->email) }}"
+                class="w-full px-4 py-3 rounded-xl border border-gray-300
+                       focus:border-pink-400 focus:ring-pink-400" />
+
             <x-input-error class="mt-2" :messages="$errors->get('email')" />
 
             @if ($user instanceof \Illuminate\Contracts\Auth\MustVerifyEmail && ! $user->hasVerifiedEmail())
-            <div>
-                <p class="text-sm mt-2 text-gray-800">
-                    {{ __('Your email address is unverified.') }}
-
-                    <button form="send-verification" class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
-                        {{ __('Click here to re-send the verification email.') }}
+                <p class="text-sm mt-3 text-gray-700">
+                    Your email address is unverified.
+                    <button
+                        form="send-verification"
+                        class="underline text-pink-600 hover:text-pink-700 font-medium">
+                        Click here to re-send the verification email.
                     </button>
                 </p>
 
                 @if (session('status') === 'verification-link-sent')
-                <p class="mt-2 font-medium text-sm text-green-600">
-                    {{ __('A new verification link has been sent to your email address.') }}
-                </p>
+                    <p class="mt-2 text-sm font-medium text-green-600">
+                        A new verification link has been sent.
+                    </p>
                 @endif
-            </div>
             @endif
         </div>
 
+        <!-- Bio -->
         <div>
-            <x-input-label for="bio" :value="__('bio')" />
-            <x-text-input id="bio" name="bio" type="text" class="mt-1 block w-full" :value="old('bio', $user->bio)" required autofocus autocomplete="name" />
+            <label class="block text-sm font-medium text-gray-700 mb-1">
+                Bio
+            </label>
+
+            <input
+                type="text"
+                name="bio"
+                value="{{ old('bio', $user->bio) }}"
+                class="w-full px-4 py-3 rounded-xl border border-gray-300
+                       focus:border-pink-400 focus:ring-pink-400" />
+
             <x-input-error class="mt-2" :messages="$errors->get('bio')" />
         </div>
 
+        <!-- Actions -->
         <div class="flex items-center gap-4">
-            <x-primary-button>{{ __('Save') }}</x-primary-button>
+            <button
+                class="px-6 py-3 rounded-xl
+                       bg-gradient-to-r from-pink-500 to-purple-600
+                       text-white font-semibold shadow-lg
+                       hover:scale-105 transition-transform duration-300">
+                Save
+            </button>
 
             @if (session('status') === 'profile-updated')
-            <p
-                x-data="{ show: true }"
-                x-show="show"
-                x-transition
-                x-init="setTimeout(() => show = false, 2000)"
-                class="text-sm text-gray-600">{{ __('Saved.') }}</p>
+                <p class="text-sm text-gray-600">
+                    Saved.
+                </p>
             @endif
         </div>
+
     </form>
 </section>

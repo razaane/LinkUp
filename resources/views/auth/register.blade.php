@@ -48,15 +48,26 @@
         </p>
 
         <form method="POST" action="{{ route('register') }}" class="space-y-5">
-
-          <!-- Name -->
+          @csrf
+          <!-- Name --> 
           <div>
             <label class="block text-sm font-medium text-gray-700 mb-1">
               Nom complet
             </label>
-            <input type="text"
+            <input type="text" name="name"
               class="w-full h-10 pl-3 border border-black rounded-xl border-gray-300 focus:border-pink-400 focus:ring-pink-400"
               placeholder="Votre nom"
+              required>
+          </div>
+
+          <!-- PseudoName --> 
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">
+              PseudoName
+            </label>
+            <input type="text" name="pseudo"
+              class="w-full h-10 pl-3 border border-black rounded-xl border-gray-300 focus:border-pink-400 focus:ring-pink-400"
+              placeholder="Votre pseudo nom"
               required>
           </div>
 
@@ -68,6 +79,7 @@
             <input type="email"
               class="w-full h-10 border pl-3 border-black rounded-xl border-gray-300 focus:border-pink-400 focus:ring-pink-400"
               placeholder="exemple@email.com"
+              name="email"
               required>
           </div>
 
@@ -79,6 +91,7 @@
             <input type="password"
               class="w-full h-10 pl-3 border border-black rounded-xl border-gray-300 focus:border-pink-400 focus:ring-pink-400"
               placeholder="••••••••"
+              name="password"
               required>
           </div>
 
@@ -90,6 +103,7 @@
             <input type="password"
               class="w-full h-10 pl-3 border border-black rounded-xl border-gray-300 focus:border-pink-400 focus:ring-pink-400"
               placeholder="••••••••"
+              name="password_confirmation"
               required>
           </div>
 

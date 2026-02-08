@@ -107,7 +107,7 @@
                     Recherche des utilisateurs ou tes amis
                 </p>
 
-                <form method="GET" action="#" class="flex gap-3">
+                <form method="GET" action="/search" class="flex gap-3">
                     <input
                         type="text"
                         name="search"
